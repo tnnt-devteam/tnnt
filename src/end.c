@@ -588,11 +588,11 @@ dump_everything(
     /* NHW_MAP -> ASCII dump only */
     putstr(NHW_DUMPTXT, 0, do_statusline1());
     putstr(NHW_DUMPTXT, 0, do_statusline2());
+#ifdef DUMPHTML
     /* the next two lines are for the HTML status */
     status_initialize(TRUE);
     bot();
 
-#ifdef DUMPHTML
     dump_end_screendump();
 #endif
     putstr(NHW_DUMPTXT, 0, "");
