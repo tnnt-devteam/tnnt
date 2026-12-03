@@ -2268,6 +2268,10 @@ dump_redirect(boolean onoff_flag)
 #ifdef DUMPHTML
             windowprocs.win_outrip = dump_outrip;
             windowprocs.win_status_update = dump_status_update;
+#else
+            /* the text dump takes the text tombstone, whatever the
+               window port draws */
+            windowprocs.win_outrip = genl_outrip;
 #endif
         } else {
             windowprocs = dumplog_windowprocs_backup;
