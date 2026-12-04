@@ -1008,11 +1008,15 @@ tnnt_rfk_move(coordxy x, coordxy y)
         tnnt_globals.kitten_loc.x = tnnt_globals.kitten_loc.y = 0;
         levl[x][y].typ = ROOM;
         kitten = makemon(&mons[PM_KITTEN], x, y, MM_NOGRP | MM_NOMSG);
-        if (u.uconduct.pets) {
-            tamedog(kitten, (struct obj *) 0, FALSE);
-        } else {
-            kitten->mpeaceful = 1;
-            set_malign(kitten);
+        /* no kitten is created if kittens have been genocided; finding
+           its square still earns the achievement */
+        if (kitten) {
+            if (u.uconduct.pets) {
+                tamedog(kitten, (struct obj *) 0, FALSE);
+            } else {
+                kitten->mpeaceful = 1;
+                set_malign(kitten);
+            }
         }
         tnnt_achieve(A_FOUND_KITTEN);
     } else {
