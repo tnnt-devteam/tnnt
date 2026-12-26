@@ -2208,13 +2208,14 @@ dump_add_menu(winid win UNUSED,
     }
 #ifdef DUMPHTML
     if (dumphtml_file) {
-        int color;
+        int color, rule_attr; /* the closing tag needs the line's own attr */
         boolean iscolor = FALSE;
         /* Don't use NHW_MENU for inv items as this makes bullet points */
         if (!attr && glyphinfo->glyph != NO_GLYPH)
             win = (winid)0;
         html_write_tags(dumphtml_file, attr, TRUE);
-        if (iflags.use_menu_color && get_menu_coloring(str, &color, &attr)) {
+        if (iflags.use_menu_color
+            && get_menu_coloring(str, &color, &rule_attr)) {
             iscolor = TRUE;
             fprintf(dumphtml_file, "<span class=\"nh_color_%d\">", color);
         }
@@ -2772,8 +2773,13 @@ add_menu(
     }
 
     if (iflags.use_menu_color) {
-        if ((itemflags & MENU_ITEMFLAGS_SKIPMENUCOLORS) == 0)
-            (void) get_menu_coloring(str, &color, &attr);
+        /* how an HTML dump lays the line out; 0 when not dumping */
+        int layout = attr & (ATR_HEADING | ATR_SUBHEAD | ATR_PREFORM);
+
+        /* a rule replaces the line's attribute, but not its layout */
+        if ((itemflags & MENU_ITEMFLAGS_SKIPMENUCOLORS) == 0
+            && get_menu_coloring(str, &color, &attr))
+            attr |= layout;
     }
     /* this is the only function that cared about this flag; remove it now */
     itemflags &= ~MENU_ITEMFLAGS_SKIPMENUCOLORS;
