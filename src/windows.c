@@ -2796,9 +2796,10 @@ add_menu_heading(winid tmpwin, const char *buf)
     int attr = iflags.menu_headings.attr,
         color = iflags.menu_headings.color;
 
-    /* suppress highlighting during end-of-game disclosure */
+    /* suppress highlighting during end-of-game disclosure; an HTML dump
+       still marks it as a heading (when not dumping, ATR_SUBHEAD is 0) */
     if (program_state.gameover)
-        attr = ATR_NONE, color = NO_COLOR;
+        attr = ATR_SUBHEAD, color = NO_COLOR;
 
     add_menu(tmpwin, &nul_glyphinfo, &any, '\0', '\0', attr, color,
              buf, MENU_ITEMFLAGS_SKIPMENUCOLORS);
